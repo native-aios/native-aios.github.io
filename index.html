@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Native OS</title>
+<meta name="description" content="AI-Native OS: research toward an operating system whose core is an intelligent agent, not an assistant bolted on top.">
+<meta property="og:title" content="AI-Native OS">
+<meta property="og:description" content="Intelligence at the kernel, not an app on top.">
+<meta property="og:image" content="https://native-aios.github.io/assets/hero.webp">
+<meta name="theme-color" content="#f3f5f9">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+<link rel="icon" type="image/png" sizes="256x256" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="AI-Native OS, back to top">
+      <img src="assets/logo.png" alt="" width="34" height="34">
+      <span>AI-Native <b>OS</b></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#architecture"><i>01</i>Architecture</a>
+      <a href="#principles"><i>02</i>Principles</a>
+      <a href="#projects"><i>03</i>Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-meta mono">
+      <span>Research series</span>
+      <span class="sep"></span>
+      <span>github.com/native-aios</span>
+    </div>
+    <h1 class="title"><span class="fit">AI-Native&nbsp;<span class="os">OS</span></span></h1>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="statement">Intelligence at the kernel,<br>not an app on top.</p>
+        <p class="lede">AI-Native OS is a research series toward an operating system whose core is an intelligent agent. Rather than adding an assistant to a conventional stack, a foundation model sits at the center: it understands intent, plans and schedules tasks, keeps memory and context, and orchestrates apps, tools and devices, while people stay in control through natural, multimodal interaction.</p>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#architecture">See the architecture</a>
+          <a class="btn btn-line" href="#principles">Design principles</a>
+        </div>
+      </div>
+      <figure class="plate">
+        <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <img src="assets/hero.webp" alt="Abstract illustration: a glowing hexagonal core surrounded by layered system shells, connected to apps, tools and devices." width="1200" height="1062">
+        <figcaption class="mono"><span>Fig. 0</span> An intelligent core orchestrating system shells, apps and devices</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture" class="section wrap">
+    <div class="sec-head">
+      <span class="sec-no mono">§ 01</span>
+      <h2>Where the intelligence lives</h2>
+      <div class="toggle" role="tablist" aria-label="Compare stacks">
+        <button role="tab" id="tab-classic" aria-selected="false" aria-controls="stack-classic" data-mode="classic">Classic stack</button>
+        <button role="tab" id="tab-native" aria-selected="true" aria-controls="stack-native" data-mode="native">AI-native</button>
+        <span class="toggle-thumb" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="arch" data-mode="native">
+      <div class="stacks">
+
+        <!-- AI-native stack -->
+        <div class="stack" id="stack-native" role="tabpanel" aria-labelledby="tab-native" data-mode="native">
+          <div class="layer l-person" tabindex="0" data-i="0" data-name="Person · intent"
+               data-line="People state goals in natural, multimodal ways; the system reads intent, not keystrokes.">
+            <div class="l-tag mono"><b>L4</b>Person · intent</div>
+            <div class="chips"><span>voice</span><span>text</span><span>vision</span><span>gesture</span></div>
+            <p class="layer-line">People state goals in natural, multimodal ways; the system reads intent, not keystrokes.</p>
+          </div>
+          <div class="bus" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path class="down" d="M180 0V40"/><path class="up" d="M300 40V0"/><path class="down" d="M420 0V40"/></svg><span class="bus-l mono">intent ↓</span><span class="bus-r mono">↑ result</span></div>
+
+          <div class="layer l-kernel" tabindex="0" data-i="1" data-name="Agent kernel"
+               data-line="A foundation-model core perceives, plans, remembers and decides which tools to call.">
+            <div class="l-tag mono"><b>L3</b>Agent kernel</div>
+            <div class="core" aria-hidden="true"><svg viewBox="0 0 40 40"><polygon points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5"/><polygon class="in" points="20,12 27,16 27,24 20,28 13,24 13,16"/></svg></div>
+            <div class="chips"><span>perception</span><span>planning</span><span>memory</span><span>tool use</span></div>
+            <p class="layer-line">A foundation-model core perceives, plans, remembers and decides which tools to call.</p>
+          </div>
+          <div class="bus" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path class="down" d="M180 0V40"/><path class="up" d="M300 40V0"/><path class="down" d="M420 0V40"/></svg></div>
+
+          <div class="layer l-runtime" tabindex="0" data-i="2" data-name="Runtime"
+               data-line="Schedules agent tasks, treats context as a managed resource and enforces permissions and safety.">
+            <div class="l-tag mono"><b>L2</b>Runtime</div>
+            <div class="chips"><span>scheduling</span><span>context</span><span>permissions</span><span>safety</span></div>
+            <p class="layer-line">Schedules agent tasks, treats context as a managed resource and enforces permissions and safety.</p>
+          </div>
+          <div class="bus" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path class="down" d="M180 0V40"/><path class="up" d="M300 40V0"/><path class="down" d="M420 0V40"/></svg></div>
+
+          <div class="layer l-world" tabindex="0" data-i="3" data-name="Apps · tools · devices · data"
+               data-line="Apps, services, devices and data become capabilities the kernel composes on demand.">
+            <div class="l-tag mono"><b>L1</b>Apps · tools · devices&nbsp;·&nbsp;data</div>
+            <div class="chips"><span>apps</span><span>tools &amp; APIs</span><span>devices</span><span>data</span></div>
+            <p class="layer-line">Apps, services, devices and data become capabilities the kernel composes on demand.</p>
+          </div>
+        </div>
+
+        <!-- Classic stack -->
+        <div class="stack" id="stack-classic" role="tabpanel" aria-labelledby="tab-classic" data-mode="classic" hidden>
+          <div class="layer l-person" tabindex="0" data-i="0" data-name="User"
+               data-line="The person translates each goal into commands, one app at a time.">
+            <div class="l-tag mono"><b>L4</b>User</div>
+            <div class="chips"><span>click</span><span>type</span><span>tap</span></div>
+            <p class="layer-line">The person translates each goal into commands, one app at a time.</p>
+          </div>
+          <div class="bus static" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M180 0V40"/><path d="M300 0V40"/><path d="M420 0V40"/></svg><span class="bus-l mono">commands ↓</span></div>
+
+          <div class="layer l-apps" tabindex="0" data-i="1" data-name="Applications"
+               data-line="The assistant is one more app, with a narrow view of the rest of the system.">
+            <div class="l-tag mono"><b>L3</b>Applications</div>
+            <div class="chips"><span>browser</span><span>mail</span><span>editor</span><span class="bolt">assistant <em>= one more app</em></span></div>
+            <p class="layer-line">The assistant is one more app, with a narrow view of the rest of the system.</p>
+          </div>
+          <div class="bus static" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M180 0V40"/><path d="M300 0V40"/><path d="M420 0V40"/></svg></div>
+
+          <div class="layer l-oskernel" tabindex="0" data-i="2" data-name="Classic kernel"
+               data-line="Manages processes, files and hardware; it has no notion of what the person wants.">
+            <div class="l-tag mono"><b>L2</b>Classic kernel</div>
+            <div class="chips"><span>processes</span><span>files</span><span>memory pages</span><span>drivers</span></div>
+            <p class="layer-line">Manages processes, files and hardware; it has no notion of what the person wants.</p>
+          </div>
+          <div class="bus static" aria-hidden="true"><svg viewBox="0 0 600 40" preserveAspectRatio="none"><path d="M180 0V40"/><path d="M300 0V40"/><path d="M420 0V40"/></svg></div>
+
+          <div class="layer l-world" tabindex="0" data-i="3" data-name="Hardware · devices"
+               data-line="Devices and data are reached through drivers and per-app interfaces.">
+            <div class="l-tag mono"><b>L1</b>Hardware · devices</div>
+            <div class="chips"><span>cpu / gpu</span><span>storage</span><span>network</span><span>peripherals</span></div>
+            <p class="layer-line">Devices and data are reached through drivers and per-app interfaces.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="inspector" aria-live="polite">
+        <div class="insp-head mono"><span class="dot"></span><span id="insp-mode">AI-native stack</span><span class="insp-idx" id="insp-idx">L4 / 4</span></div>
+        <h3 id="insp-name">Person · intent</h3>
+        <p id="insp-line">People state goals in natural, multimodal ways; the system reads intent, not keystrokes.</p>
+        <div class="insp-ctrl">
+          <button type="button" class="ic" id="prev" aria-label="Previous layer">&uarr;</button>
+          <button type="button" class="ic" id="play" aria-label="Pause walkthrough">&#10073;&#10073;</button>
+          <button type="button" class="ic" id="next" aria-label="Next layer">&darr;</button>
+          <span class="mono hint">hover or tap a layer</span>
+        </div>
+        <ol class="delta">
+          <li><span class="mono">input</span><s>commands</s><b>intent</b></li>
+          <li><span class="mono">unit of work</span><s>an app</s><b>a task</b></li>
+          <li><span class="mono">state</span><s>files, windows</s><b>memory, context</b></li>
+          <li><span class="mono">AI</span><s>one more app</s><b>the kernel</b></li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section id="principles" class="section wrap">
+    <div class="sec-head">
+      <span class="sec-no mono">§ 02</span>
+      <h2>Design principles</h2>
+    </div>
+    <ol class="principles">
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h22a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H18l-7 6v-6H8a4 4 0 0 1-4-4v-8a4 4 0 0 1 4-4z"/><path class="acc" d="M30 34h10M36 29l5 5-5 5"/></svg>
+        <span class="p-no mono">P1</span>
+        <h3>Intent over commands</h3>
+        <p>People state goals; the system works out the steps.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="11" rx="14" ry="5"/><path d="M10 11v26c0 2.8 6.3 5 14 5s14-2.2 14-5V11"/><path class="acc" d="M10 20c0 2.8 6.3 5 14 5s14-2.2 14-5M10 29c0 2.8 6.3 5 14 5s14-2.2 14-5"/></svg>
+        <span class="p-no mono">P2</span>
+        <h3>Memory &amp; context, first-class</h3>
+        <p>Context is allocated, kept and protected like memory and files.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><polygon class="acc" points="24,16 31,20 31,28 24,32 17,28 17,20"/><path d="M24 16V7M31 20l8-4.5M31 28l8 4.5M24 32v9M17 28l-8 4.5M17 20l-8-4.5"/><rect x="21" y="3" width="6" height="6" rx="1"/><rect x="38" y="12" width="6" height="6" rx="1"/><rect x="38" y="30" width="6" height="6" rx="1"/><rect x="21" y="39" width="6" height="6" rx="1"/><rect x="4" y="30" width="6" height="6" rx="1"/><rect x="4" y="12" width="6" height="6" rx="1"/></svg>
+        <span class="p-no mono">P3</span>
+        <h3>Agents orchestrate</h3>
+        <p>Apps, tools and devices are capabilities to compose, not silos to switch between.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18-16 22C15 40 8 32 8 22V10z"/><path class="acc" d="M17 24l5 5 9-10"/></svg>
+        <span class="p-no mono">P4</span>
+        <h3>Human in control</h3>
+        <p>Safe by design: actions run under permissions people can inspect and revoke.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section wrap">
+    <div class="sec-head">
+      <span class="sec-no mono">§ 03</span>
+      <h2>Projects</h2>
+    </div>
+    <div class="build">
+      <div class="sockets" aria-hidden="true">
+        <svg viewBox="0 0 300 180">
+          <g class="sock"><polygon points="60,20 90,37 90,71 60,88 30,71 30,37"/></g>
+          <g class="sock"><polygon points="150,20 180,37 180,71 150,88 120,71 120,37"/></g>
+          <g class="sock"><polygon points="240,20 270,37 270,71 240,88 210,71 210,37"/></g>
+          <g class="sock"><polygon points="105,98 135,115 135,149 105,166 75,149 75,115"/></g>
+          <g class="sock live"><polygon points="195,98 225,115 225,149 195,166 165,149 165,115"/><polygon class="core" points="195,121 205,127 205,139 195,145 185,139 185,127"/></g>
+        </svg>
+      </div>
+      <div class="build-copy">
+        <div class="status mono"><span class="led"></span>status: in development</div>
+        <h3>Work in progress.</h3>
+        <p>Projects in this series will be released here.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <img src="assets/logo.png" alt="" width="28" height="28">
+    <p>Contact: <a href="https://haofei.vip/">Hao Fei</a> (haofei7419@gmail.com)</p>
+    <p class="mono copy">© 2026 AI-Native OS</p>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
